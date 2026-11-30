@@ -959,7 +959,11 @@ img[src$="sii.jpg"] { object-position: center 28%; }
 .foot-links a:hover, .foot-linkbtn:hover { text-decoration-color: var(--color-accent); }
 
 .cc-banner { position: fixed; z-index: 60; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(620px, calc(100vw - 2 * 16px - 96px)); background: var(--color-white); color: var(--color-text); border: 1px solid var(--color-line); border-radius: 20px; box-shadow: 0 30px 60px -34px rgba(23, 59, 102, .55), 0 2px 6px rgba(23, 59, 102, .06); padding: 1.25rem 1.35rem; display: grid; gap: 1rem; opacity: 0; transform: translateY(16px); transition: opacity .45s var(--ease-standard), transform .6s var(--ease-editorial); }
+.cc-banner:not(.in) { pointer-events: none; }
 .cc-banner.in { opacity: 1; transform: none; }
+/* Una vez elegidas las cookies el banner sale del todo: sin esto, display:grid le gana a [hidden]
+   y el banner invisible tapaba el botón de WhatsApp en el teléfono. */
+.cc-banner[hidden] { display: none; }
 .cc-title { font: 600 1.125rem/1.25 var(--font-heading); color: var(--color-primary); letter-spacing: -0.01em; margin: 0 0 .35rem; }
 .cc-txt p:not(.cc-title) { margin: 0; font-size: .9063rem; line-height: 1.55; color: var(--color-muted); }
 .cc-txt a, .cc-head a { color: var(--color-primary); font-weight: 500; text-underline-offset: 3px; }
