@@ -124,15 +124,8 @@
         '<div class="channels" data-stagger>' +
           '<div class="ch ch-wa"><div style="display:grid;gap:1rem"><span class="ch-k"><b>1</b> Atención inmediata</span><h3>¿Es urgente? Escríbenos ahora.</h3><p>Embargos, facturas bloqueadas o una notificación que no entiendes. Cuéntanos tu caso por WhatsApp y un abogado te orienta.</p></div>' +
             '<div style="display:grid;gap:.75rem">' + waBtn('', 'Escribir por WhatsApp') + '<span class="num">Número: <span data-wa-num></span></span></div></div>' +
-          '<div class="ch ch-light"><span class="ch-k"><b>2</b> Pre-evaluación</span><h3>Cuéntanos tu caso en 2 minutos</h3><span class="preview-tag">Vista previa — Formulario externo a integrar</span>' +
-            '<form class="form" id="preForm" novalidate>' +
-              '<div class="row2"><div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" placeholder="Ej: Carolina Muñoz"></div>' +
-              '<div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization" placeholder="Ej: Muebles del Sur SpA"></div></div>' +
-              '<div class="row2"><div class="field"><label for="f-tipo">Tipo de deuda</label><select id="f-tipo" name="tipo"><option>IVA</option><option>Renta</option><option>Contribuciones</option><option>Facturas bloqueadas SII</option><option>Otra</option></select></div>' +
-              '<div class="field"><label for="f-monto">Monto aproximado</label><select id="f-monto" name="monto"><option>Menos de $5 MM</option><option>$5 – 20 MM</option><option>$20 – 100 MM</option><option>Más de $100 MM</option></select></div></div>' +
-              '<button class="button button--primary" type="submit">Enviar pre-evaluación ' + I.arrow + '</button>' +
-              '<p class="form-msg" id="formMsg" hidden role="status">Esta es una vista previa. Aquí se incrustará el formulario externo.</p>' +
-            '</form></div>' +
+          '<div class="ch ch-light"><span class="ch-k"><b>2</b> Pre-evaluación</span><h3>Cuéntanos tu caso en 2 minutos</h3>' +
+            '<div class="kommo-box" id="kommoForm"></div></div>' +
           '<div class="ch ch-light"><span class="ch-k"><b>3</b> Agenda directa</span><h3>Reserva una videollamada</h3>' +
             '<div class="cal" aria-label="Espacio reservado para el widget de agendamiento"><div class="cal-head"><span>Diciembre 2026</span><span class="nav-dots"><i></i><i></i></span></div><div class="cal-grid" aria-hidden="true">' + grid + '</div>' +
             '<div class="cal-over"><div>' + I.cal + '<strong>Aquí irá el plugin de agendamiento directo que instalaremos</strong><span class="caption">Ej. Calendly / Cal.com</span></div></div></div></div>' +
@@ -648,9 +641,8 @@
       targets.forEach(function (t) { io.observe(t); });
     } else targets.forEach(function (t) { t.classList.add('is-in'); });
 
-    // Formulario (maqueta)
-    var form = $('#preForm', app);
-    if (form) form.addEventListener('submit', function (e) { e.preventDefault(); $('#formMsg').hidden = false; });
+    // Formulario de Kommo CRM
+    if (window.mountKommoForm) window.mountKommoForm($('#kommoForm', app));
 
     // Filtros del blog
     // Blog: filtros por tema + paginación (1 destacado arriba y máximo 9 artículos por página debajo)
