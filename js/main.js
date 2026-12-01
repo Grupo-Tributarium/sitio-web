@@ -127,8 +127,8 @@
           '<div class="ch ch-light"><span class="ch-k"><b>2</b> Pre-evaluación</span><h3>Cuéntanos tu caso en 2 minutos</h3>' +
             '<div class="kommo-box" id="kommoForm"></div></div>' +
           '<div class="ch ch-light"><span class="ch-k"><b>3</b> Agenda directa</span><h3>Reserva una videollamada</h3>' +
-            '<div class="cal" aria-label="Espacio reservado para el widget de agendamiento"><div class="cal-head"><span>Diciembre 2026</span><span class="nav-dots"><i></i><i></i></span></div><div class="cal-grid" aria-hidden="true">' + grid + '</div>' +
-            '<div class="cal-over"><div>' + I.cal + '<strong>Aquí irá el plugin de agendamiento directo que instalaremos</strong><span class="caption">Ej. Calendly / Cal.com</span></div></div></div></div>' +
+            '<div class="cal" aria-label="Agenda de videollamadas, próximamente"><div class="cal-head"><span>Diciembre 2026</span><span class="nav-dots"><i></i><i></i></span></div><div class="cal-grid" aria-hidden="true">' + grid + '</div>' +
+            '<div class="cal-over"><div>' + I.cal + '<strong>Próximamente podrás agendar tú una videollamada con nosotros</strong></div></div></div></div>' +
         '</div>' +
       '</div></section>';
   }
