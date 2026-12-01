@@ -128,7 +128,7 @@
             '<div class="kommo-box" id="kommoForm"></div></div>' +
           '<div class="ch ch-light"><span class="ch-k"><b>3</b> Agenda directa</span><h3>Reserva una videollamada</h3>' +
             '<div class="cal" aria-label="Agenda de videollamadas, próximamente"><div class="cal-head"><span>Diciembre 2026</span><span class="nav-dots"><i></i><i></i></span></div><div class="cal-grid" aria-hidden="true">' + grid + '</div>' +
-            '<div class="cal-over"><div>' + I.cal + '<strong>Próximamente podrás agendar tú una videollamada con nosotros</strong></div></div></div></div>' +
+            '<div class="cal-over"><div>' + I.cal + '<strong>Próximamente podrás agendar tú</strong></div></div></div></div>' +
         '</div>' +
       '</div></section>';
   }
