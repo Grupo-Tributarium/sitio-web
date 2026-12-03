@@ -243,6 +243,36 @@
   }, 1000);
 
   /* ===== Vistas ===== */
+  /* Sección de autoridad. Cifras: solo casos con resultado respaldado a diciembre de 2026.
+     Si cambian, actualizar también las barras y la nota al pie. */
+  function authorityBlock() {
+    function stat(pre, n, post, label) {
+      return '<div class="auth-stat" data-reveal><strong>' + pre + '<span data-count="' + n + '">' + n + '</span>' + post + '</strong><span>' + label + '</span></div>';
+    }
+    function bar(label, val, max) {
+      return '<li><span>' + label + '</span><span class="auth-bar-v">$' + val + ' millones</span><span class="auth-bar-t" aria-hidden="true"><i style="--w:' + (val / max).toFixed(3) + '"></i></span></li>';
+    }
+    return '<section class="section section--dark auth" id="resultados" aria-labelledby="authTitle">' +
+      '<div class="auth-orbit" aria-hidden="true">' + constellation() + '</div>' +
+      '<div class="container">' +
+        '<div class="auth-head"><span class="section-label" data-reveal>Resultados</span>' +
+        '<h2 id="authTitle" data-reveal="split">Defendemos a pymes y empresas frente al SII y Tesorería, con resultados que se pueden medir.</h2></div>' +
+        '<div class="auth-stats" data-stagger>' +
+          stat('+$', 600, ' <small>millones</small>', 'en deudas prescritas o extinguidas y devoluciones a favor de clientes') +
+          stat('+', 250, '', 'clientes con los que hemos trabajado') +
+          stat('', 4, '', 'soluciones tributarias especializadas') +
+          stat('', 100, '%', 'atención remota en todo Chile') +
+        '</div>' +
+        '<ul class="auth-bars" data-reveal>' +
+          bar('Prescripción tributaria', 468, 468) +
+          bar('Liquidación Ley 20.720', 74, 468) +
+          bar('Devolución de IVA exportador', 63, 468) +
+        '</ul>' +
+        '<div class="auth-foot" data-reveal><a class="button button--pop-auth" href="#contacto">Conversemos tu caso</a>' +
+        '<p class="caption">Cifras en pesos chilenos de casos seleccionados, a diciembre de 2026. Cada caso es distinto: resultados anteriores no garantizan resultados futuros.</p></div>' +
+      '</div></section>';
+  }
+
   function viewHome() {
     var cards = SERVICES.map(function (s, i) {
       return '<a class="pcard" href="#' + s.slug + '" data-reveal style="--d:' + (i % 2) * 110 + 'ms">' +
@@ -322,6 +352,8 @@
         '<p data-reveal style="--d:150ms">Sin trámites eternos ni letra chica: te decimos qué es viable, cuánto cuesta y en cuánto tiempo lo resolvemos.</p></div></div>' +
       '<div class="how4">' + HOW_STEPS.map(stepCard).join('') + '</div>' +
     '</div></section>' +
+
+    authorityBlock() +
 
     '<section class="section" id="preguntas-frecuentes" aria-labelledby="faqTitle"><div class="container"><div class="hfaq">' +
       '<h2 class="hfaq-title" id="faqTitle" data-reveal="split">Preguntas frecuentes sobre problemas tributarios de pymes.</h2><div class="hfaq-media">' +
@@ -532,7 +564,7 @@
   }
 
   /* ===== Router ===== */
-  var SECTION_ROUTES = { 'soluciones': 1, 'soluciones-detalle': 1, 'como-trabajamos': 1, 'contacto': 1, 'recursos': 1, 'por-que': 1 };
+  var SECTION_ROUTES = { 'soluciones': 1, 'soluciones-detalle': 1, 'como-trabajamos': 1, 'contacto': 1, 'recursos': 1, 'por-que': 1, 'resultados': 1 };
   var app = $('#app'), currentView = null;
 
   function resolve(hash) {
@@ -608,7 +640,7 @@
   }
 
   /* ===== Inicializadores por página ===== */
-  var io, scrollers = [];
+  var io, cio, scrollers = [];
   function splitText(el) {
     if (el.dataset.splitDone) return; el.dataset.splitDone = '1';
     var i = 0;
@@ -640,6 +672,26 @@
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
       targets.forEach(function (t) { io.observe(t); });
     } else targets.forEach(function (t) { t.classList.add('is-in'); });
+
+    // Contadores de la sección de resultados: suben desde cero al entrar en pantalla
+    if (cio) cio.disconnect();
+    var nums = $$('[data-count]', app);
+    if (nums.length && document.documentElement.classList.contains('motion')) {
+      cio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          cio.unobserve(e.target);
+          var el = e.target, end = +el.getAttribute('data-count'), t0 = null;
+          requestAnimationFrame(function step(ts) {
+            if (t0 === null) t0 = ts;
+            var k = Math.min(1, (ts - t0) / 1600);
+            el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+            if (k < 1) requestAnimationFrame(step);
+          });
+        });
+      }, { threshold: 0.6 });
+      nums.forEach(function (n) { n.textContent = '0'; cio.observe(n); });
+    }
 
     // Formulario de Kommo CRM
     if (window.mountKommoForm) window.mountKommoForm($('#kommoForm', app));
