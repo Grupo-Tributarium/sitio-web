@@ -243,11 +243,12 @@
   }, 1000);
 
   /* ===== Vistas ===== */
-  /* Sección de autoridad. Cifras: solo casos con resultado respaldado a diciembre de 2026.
+  /* Sección de autoridad. Cifras: montos involucrados en siete casos a diciembre de 2026
+     (no todos con resultado final: por eso no se presentan como ahorro).
      Si cambian, actualizar también las barras y la nota al pie. */
   function authorityBlock() {
     function stat(pre, n, post, label) {
-      return '<div class="auth-stat" data-reveal><strong>' + pre + '<span data-count="' + n + '">' + n + '</span>' + post + '</strong><span>' + label + '</span></div>';
+      return '<div class="auth-stat" data-reveal><strong>' + pre + '<span data-count="' + n + '">' + String(n).replace(/\B(?=(\d{3})+$)/g, '.') + '</span>' + post + '</strong><span>' + label + '</span></div>';
     }
     function bar(label, val, max) {
       return '<li><span>' + label + '</span><span class="auth-bar-v">$' + val + ' millones</span><span class="auth-bar-t" aria-hidden="true"><i style="--w:' + (val / max).toFixed(3) + '"></i></span></li>';
@@ -255,21 +256,23 @@
     return '<section class="section section--dark auth" id="resultados" aria-labelledby="authTitle">' +
       '<div class="auth-orbit" aria-hidden="true">' + constellation() + '</div>' +
       '<div class="container">' +
-        '<div class="auth-head"><span class="section-label" data-reveal>Resultados</span>' +
-        '<h2 id="authTitle" data-reveal="split">Defendemos a pymes y empresas frente al SII y Tesorería, con resultados que se pueden medir.</h2></div>' +
+        '<div class="auth-head"><span class="section-label" data-reveal>Experiencia</span>' +
+        '<h2 id="authTitle" data-reveal="split">Defendemos a pymes y empresas frente al SII y Tesorería, con experiencia que se puede medir.</h2></div>' +
         '<div class="auth-stats" data-stagger>' +
-          stat('+$', 600, ' <small>millones</small>', 'en deudas prescritas o extinguidas y devoluciones a favor de clientes') +
+          stat('+$', 1400, ' <small>millones</small>', 'en impuestos y deudas involucrados en casos que hemos defendido') +
           stat('+', 250, '', 'clientes con los que hemos trabajado') +
           stat('', 4, '', 'soluciones tributarias especializadas') +
           stat('', 100, '%', 'atención remota en todo Chile') +
         '</div>' +
         '<ul class="auth-bars" data-reveal>' +
-          bar('Prescripción tributaria', 468, 468) +
-          bar('Liquidación Ley 20.720', 74, 468) +
-          bar('Devolución de IVA exportador', 63, 468) +
+          bar('Defensa penal tributaria', 841, 841) +
+          bar('Prescripción tributaria', 469, 841) +
+          bar('Liquidación Ley 20.720', 86, 841) +
+          bar('Devolución de IVA exportador', 63, 841) +
+          bar('Defensa ante liquidación forzosa', 16, 841) +
         '</ul>' +
         '<div class="auth-foot" data-reveal><a class="button button--pop-auth" href="#contacto">Conversemos tu caso</a>' +
-        '<p class="caption">Cifras en pesos chilenos de casos seleccionados, a diciembre de 2026. Cada caso es distinto: resultados anteriores no garantizan resultados futuros.</p></div>' +
+        '<p class="caption">Montos en pesos chilenos involucrados en siete casos, a diciembre de 2026. No equivalen a ahorro obtenido y algunos casos no tienen resultado final. Cada caso es distinto.</p></div>' +
       '</div></section>';
   }
 
@@ -685,7 +688,7 @@
           requestAnimationFrame(function step(ts) {
             if (t0 === null) t0 = ts;
             var k = Math.min(1, (ts - t0) / 1600);
-            el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+            el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3)))).replace(/\B(?=(\d{3})+$)/g, '.');
             if (k < 1) requestAnimationFrame(step);
           });
         });
