@@ -208,8 +208,8 @@
   var HOME_FAQ = [
     ['¿Cuánto cuesta que revisen mi caso?', 'Antes de empezar te explicamos qué es viable, en cuánto tiempo y cuánto cuesta. No avanzamos hasta que aceptes una propuesta por escrito.'],
     ['¿Tengo que ir a una oficina?', 'No. Trabajamos 100% en línea: conversamos por WhatsApp, llamada o videollamada y firmas todo de forma digital, estés donde estés en Chile.'],
-    ['¿Cuánto tiempo toma resolver mi problema?', 'Depende del caso. Un desbloqueo en el SII suele resolverse en semanas; un convenio con Tesorería o una prescripción puede tomar más. El plazo estimado va siempre en la propuesta.'],
-    ['¿Pueden detener un embargo de Tesorería?', 'En muchos casos sí, por ejemplo con un convenio que suspenda el cobro o alegando la prescripción de la deuda. Revisamos tu situación antes de prometerte un resultado.'],
+    ['¿Cuánto tiempo toma resolver mi problema?', 'Depende del caso. Como referencia: un Convenio Especial con Tesorería, de 3 a 4 semanas desde que se presentan todos los documentos; un desbloqueo en el SII, de 1 a 2 meses; una prescripción, de 7 a 9 meses, y una liquidación, de 7 a 14 meses. Son plazos estimativos que confirmamos en las reuniones con nuestros especialistas.'],
+    ['¿Pueden detener un embargo de Tesorería?', 'Depende del camino. Un Convenio Especial detiene el remate, pero no levanta el embargo mientras esté vigente. Si un tribunal declara prescrita la deuda, solicitamos el alzamiento de los embargos. Revisamos tu situación antes de prometerte un resultado.'],
     ['¿Qué necesito para la primera conversación?', 'El RUT de tu empresa y, si los tienes, el certificado de deuda o la notificación que recibiste. Si no tienes nada a mano, igual podemos empezar.'],
     ['¿Atienden deudas de personas o del CAE?', 'No. Nos enfocamos en deudas tributarias de empresas y pymes: IVA, Renta y Contribuciones.']
   ];
