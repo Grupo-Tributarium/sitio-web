@@ -1045,3 +1045,7 @@ div.cc-row { cursor: default; }
 @keyframes auth-spin { to { transform: rotate(360deg); } }
 @media (max-width: 899px) { .auth-stats { grid-template-columns: 1fr 1fr; } .auth-stat:first-child { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .auth-orbit svg { animation: none; } }
+
+/* Aviso bajo los plazos estimados de cada servicio */
+.time-note { margin-top: 1.25rem; padding: 1rem 1.25rem; border-left: 4px solid var(--color-pop); background: var(--color-surface); border-radius: 0 12px 12px 0; font-size: .9375rem; color: var(--color-text); }
+.time-note strong { display: block; color: var(--color-primary); }
