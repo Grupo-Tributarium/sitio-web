@@ -252,8 +252,8 @@
 
   /* ===== Vistas ===== */
   /* Sección de autoridad. Cifras: montos involucrados en siete casos a diciembre de 2026
-     (no todos con resultado final: por eso no se presentan como ahorro).
-     Si cambian, actualizar también las barras y la nota al pie. */
+     (no todos con resultado final: no presentarlos como ahorro).
+     Si cambian, actualizar también las barras. */
   function authorityBlock() {
     function stat(pre, n, post, label) {
       return '<div class="auth-stat" data-reveal><strong>' + pre + '<span data-count="' + n + '">' + String(n).replace(/\B(?=(\d{3})+$)/g, '.') + '</span>' + post + '</strong><span>' + label + '</span></div>';
@@ -275,12 +275,11 @@
         '<ul class="auth-bars" data-reveal>' +
           bar('Defensa penal tributaria', 841, 841) +
           bar('Prescripción tributaria', 469, 841) +
-          bar('Liquidación Ley 20.720', 86, 841) +
+          bar('Liquidación Ley 20.720 (quiebra)', 86, 841) +
           bar('Devolución de IVA exportador', 63, 841) +
           bar('Defensa ante liquidación forzosa', 16, 841) +
         '</ul>' +
-        '<div class="auth-foot" data-reveal><a class="button button--pop-auth" href="#contacto">Conversemos tu caso</a>' +
-        '<p class="caption">Montos en pesos chilenos involucrados en siete casos, a diciembre de 2026. No equivalen a ahorro obtenido y algunos casos no tienen resultado final. Cada caso es distinto.</p></div>' +
+        '<div class="auth-foot" data-reveal><a class="button button--pop-auth" href="#contacto">Conversemos tu caso</a></div>' +
       '</div></section>';
   }
 
@@ -705,7 +704,7 @@
     }
 
     // WhatsApp: mensaje según el servicio (en un artículo, el del servicio relacionado)
-    $$('a[href^="https://wa.me/"]').forEach(function (a) {
+    $$('a[href^="https://wa.me/"]:not([data-wa-fixed])').forEach(function (a) {
       var card = a.closest('.cta-card'), rel = card && card.querySelector('.textlink');
       var key = rel ? rel.getAttribute('href').slice(1) : currentView;
       a.href = WA_SVC[key] ? waUrl(WA_SVC[key]) : WA_URL;
