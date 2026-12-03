@@ -3,7 +3,15 @@
   /* ===== Configuración ===== */
   var WA_NUMBER = '56965210413';          // Número de WhatsApp del estudio (sin + ni espacios)
   var WA_LABEL = '+56 9 6521 0413';
-  var WA_URL = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Hola, necesito evaluar un caso tributario de mi empresa.');
+  function waUrl(msg) { return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg); }
+  var WA_URL = waUrl('Hola, vengo de la página web. Necesito evaluar un caso tributario de mi empresa.');
+  // Mensaje que llega escrito según la página de servicio desde la que se abre WhatsApp
+  var WA_SVC = {
+    'convenio-especial-tgr': 'Hola, vengo de la página web. Tengo una deuda con Tesorería y quiero saber cómo puedo hacer un Convenio Especial TGR.',
+    'desbloqueo-sii': 'Hola, vengo de la página web. El SII me bloqueó las facturas y quiero saber cómo solucionarlo.',
+    'prescripcion-tributaria': 'Hola, vengo de la página web. Tengo deudas de impuestos antiguas y quiero saber si pueden estar prescritas.',
+    'liquidacion-y-reestructuracion': 'Hola, vengo de la página web. Las deudas de mi empresa me tienen complicado y quiero información sobre liquidación y reestructuración.'
+  };
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -157,48 +165,48 @@
       title: 'Preguntas frecuentes sobre el Convenio Especial con Tesorería.',
       img: 'faq-convenio', alt: 'Dueña de una pyme revisa un calendario de pagos con una calculadora',
       items: [
-        ['¿En qué se diferencia un Convenio Especial del convenio que puedo firmar en la web de Tesorería?', 'El convenio web tiene condiciones fijas: el sistema calcula el pie y las cuotas, y no se pueden modificar. El Convenio Especial está regulado por la Circular Normativa N° 198 de la Tesorería General de la República. Su gran ventaja es que el pie y las cuotas se ajustan a la verdadera capacidad de pago de tu empresa. No se puede hacer por la web: se tramita presencialmente en la oficina de Tesorería que corresponda.'],
-        ['Si firmo el convenio, ¿se detiene el embargo?', 'Primero hay que distinguir dos conceptos. El embargo es la medida que afecta a tus bienes mientras sigue el cobro de la deuda. El remate es el acto en que el bien embargado se vende y sale de tu patrimonio. Firmar el Convenio Especial detiene el remate, pero no levanta el embargo: el bien sigue embargado mientras el convenio esté vigente.'],
-        ['No tengo para pagar el pie que me pide la web. ¿Igual se puede negociar?', 'El convenio web no se puede negociar ni modificar. El Convenio Especial sí: presentamos una propuesta respaldada con los antecedentes de tu empresa para que el pie y las cuotas se ajusten a lo que realmente puedes pagar.'],
-        ['¿Cuánto se demora Tesorería en aprobar el convenio?', 'Depende principalmente de la oficina de Tesorería que lleve tu caso y de si tienes convenios caducados anteriormente. Como referencia, la aprobación toma entre 3 y 4 semanas desde que se presentan todos los documentos. Tenemos amplia experiencia negociando con la mayoría de las Tesorerías de Santiago y de regiones, lo que nos permite agilizar el proceso.'],
-        ['¿Tengo que ir en persona a Tesorería?', 'No. Vamos nosotros presencialmente en tu representación. Tu única tarea es ayudarnos a reunir los documentos; del resto nos encargamos nosotros.'],
-        ['¿Qué pasa si después no puedo pagar una cuota?', 'No pierdes el convenio por una cuota atrasada: el Convenio Especial caduca recién cuando quedan tres cuotas impagas. Si te atrasas en una, puedes ponerte al día antes de llegar a ese límite. Eso sí, las cuotas pagadas fuera de plazo generan reajustes e intereses, así que conviene regularizarlas cuanto antes.']
+        ['¿En qué se diferencia el Convenio Especial TGR del convenio que puedo firmar en la web de Tesorería?', 'El convenio web tiene condiciones fijas: el sistema calcula el pie y las cuotas, y no se pueden modificar. El Convenio Especial está regulado por la Circular Normativa N° 198 de la Tesorería General de la República. Su gran ventaja es que el pie y las cuotas se ajustan a la verdadera capacidad de pago de tu empresa. No se puede hacer por la web: se tramita presencialmente en la oficina de Tesorería que corresponda.'],
+        ['Si firmo un convenio con la Tesorería General de la República, ¿se detiene el embargo?', 'Primero hay que distinguir dos conceptos. El embargo es la medida que afecta a tus bienes mientras sigue el cobro de la deuda. El remate es el acto en que el bien embargado se vende y sale de tu patrimonio. Firmar el Convenio Especial detiene el remate, pero no levanta el embargo: el bien sigue embargado mientras el convenio esté vigente.'],
+        ['No tengo para pagar el pie que me pide la web de la TGR. ¿Igual puedo negociar mi deuda?', 'El convenio web no se puede negociar ni modificar. El Convenio Especial sí: presentamos una propuesta respaldada con los antecedentes de tu empresa para que el pie y las cuotas se ajusten a lo que realmente puedes pagar.'],
+        ['¿Cuánto se demora Tesorería en aprobar el Convenio Especial?', 'Depende principalmente de la oficina de Tesorería que lleve tu caso y de si tienes convenios caducados anteriormente. Como referencia, la aprobación toma entre 3 y 4 semanas desde que se presentan todos los documentos. Tenemos amplia experiencia negociando con la mayoría de las Tesorerías de Santiago y de regiones, lo que nos permite agilizar el proceso.'],
+        ['¿Tengo que ir en persona a Tesorería para hacer el convenio?', 'No. Vamos nosotros presencialmente en tu representación. Tu única tarea es ayudarnos a reunir los documentos; del resto nos encargamos nosotros.'],
+        ['¿Qué pasa si no puedo pagar una cuota de mi convenio con la TGR?', 'No pierdes el convenio por una cuota atrasada: el Convenio Especial caduca recién cuando quedan tres cuotas impagas. Si te atrasas en una, puedes ponerte al día antes de llegar a ese límite. Eso sí, las cuotas pagadas fuera de plazo generan reajustes e intereses, así que conviene regularizarlas cuanto antes.']
       ]
     },
     'desbloqueo-sii': {
       title: 'Preguntas frecuentes sobre el bloqueo de facturas en el SII.',
       img: 'faq-sii', alt: 'Dueña de un negocio revisa la facturación en su celular detrás del mostrador',
       items: [
-        ['¿Por qué me bloquearon las facturas si yo no hice nada raro?', 'Las anotaciones del Servicio de Impuestos Internos pueden tener muchas causas, y no siempre se deben a algo que hayas hecho de forma directa. Algunas de las más comunes son contratar con proveedores irregulares, emitir documentos tributarios con inconsistencias o simplemente participar en una sociedad con mal comportamiento tributario. Cualquiera de estas situaciones puede generar una anotación que te impida facturar. Por eso, lo primero es identificar cuál es la tuya.'],
-        ['Tengo clientes esperando factura. ¿Puedo seguir facturando mientras lo resuelven?', 'Sí. El desbloqueo toma tiempo, pero mientras lo tramitamos solicitamos para ti folios de emergencia: una cantidad limitada de facturas que el SII autoriza para que sigas facturando y cobrando mientras se resuelve el fondo del problema. Tenemos amplia experiencia gestionándolos.'],
-        ['¿Cuánto se demora en quedar desbloqueado?', 'Depende de la cantidad y del tipo de anotaciones que tengas. Como referencia, el desbloqueo definitivo suele tomar entre 1 y 2 meses. Mientras tanto, puedes seguir facturando con folios de emergencia.'],
-        ['¿Tengo que cambiar de contador?', 'Tener una anotación no significa que debas cambiar de contador. Sin embargo, muchas anotaciones se originan en errores contables, como atrasos en la declaración del Formulario 29, la emisión de facturas irregulares o vínculos con sociedades de mal comportamiento tributario. Lo importante es contar con un contador de confianza que maneje bien los aspectos tributarios. Por eso también ofrecemos servicio contable, con contadores de confianza supervisados por abogados tributarios.'],
-        ['¿Qué necesitan de mí para empezar?', 'El primer paso es hacer un diagnóstico de tus anotaciones. Con eso definimos la solución más adecuada para tu caso. De tu parte necesitaremos los datos de la empresa y sus documentos contables, que siempre son necesarios para realizar el desbloqueo.'],
-        ['¿Me pueden volver a bloquear más adelante?', 'Sí, es posible. Pero si el desbloqueo se hace correctamente y con una buena asesoría, se corrige la causa de fondo y se reduce mucho el riesgo de que vuelva a ocurrir.']
+        ['¿Por qué el Servicio de Impuestos Internos me bloqueó las facturas si no hice nada raro?', 'Las anotaciones del Servicio de Impuestos Internos pueden tener muchas causas, y no siempre se deben a algo que hayas hecho de forma directa. Algunas de las más comunes son contratar con proveedores irregulares, emitir documentos tributarios con inconsistencias o simplemente participar en una sociedad con mal comportamiento tributario. Cualquiera de estas situaciones puede generar una anotación que te impida facturar. Por eso, lo primero es identificar cuál es la tuya.'],
+        ['Tengo clientes esperando factura. ¿Puedo seguir facturando mientras se resuelve el bloqueo del SII?', 'Sí. El desbloqueo toma tiempo, pero mientras lo tramitamos solicitamos para ti folios de emergencia: una cantidad limitada de facturas que el SII autoriza para que sigas facturando y cobrando mientras se resuelve el fondo del problema. Tenemos amplia experiencia gestionándolos.'],
+        ['¿Cuánto se demora el desbloqueo en el SII?', 'Depende de la cantidad y del tipo de anotaciones que tengas. Como referencia, el desbloqueo definitivo suele tomar entre 1 y 2 meses. Mientras tanto, puedes seguir facturando con folios de emergencia.'],
+        ['Si tengo una anotación en el SII, ¿debo cambiar de contador?', 'Tener una anotación no significa que debas cambiar de contador. Sin embargo, muchas anotaciones se originan en errores contables, como atrasos en la declaración del Formulario 29, la emisión de facturas irregulares o vínculos con sociedades de mal comportamiento tributario. Lo importante es contar con un contador de confianza que maneje bien los aspectos tributarios. Por eso también ofrecemos servicio contable, con contadores de confianza supervisados por abogados tributarios.'],
+        ['¿Qué necesitan de mí para empezar el desbloqueo de mis facturas?', 'El primer paso es hacer un diagnóstico de tus anotaciones. Con eso definimos la solución más adecuada para tu caso. De tu parte necesitaremos los datos de la empresa y sus documentos contables, que siempre son necesarios para realizar el desbloqueo.'],
+        ['¿El SII me puede volver a bloquear más adelante?', 'Sí, es posible. Pero si el desbloqueo se hace correctamente y con una buena asesoría, se corrige la causa de fondo y se reduce mucho el riesgo de que vuelva a ocurrir.']
       ]
     },
     'prescripcion-tributaria': {
       title: 'Preguntas frecuentes sobre la prescripción de deudas tributarias.',
       img: 'faq-prescripcion', alt: 'Manos abren una carpeta de archivo con documentos tributarios antiguos',
       items: [
-        ['¿Cuándo prescribe una deuda tributaria?', 'Depende de si el impuesto fue declarado. Si presentaste la declaración, la deuda prescribe en 3 años desde que venció el plazo para pagarla. Si no la presentaste, o la declaración era maliciosamente falsa, el plazo se extiende a 6 años.'],
-        ['Hace años firmé un convenio con Tesorería. ¿Igual puede prescribir mi deuda?', 'Sí, puede prescribir. Pero firmar un convenio cuenta como un reconocimiento de la deuda, y eso interrumpe la prescripción: el plazo vuelve a contarse desde la firma, con reglas distintas a las originales. Por eso revisamos cada período y cada convenio antes de recomendarte esta vía.'],
-        ['¿Cuánto se demora el juicio?', 'La prescripción tributaria se obtiene mediante un procedimiento judicial ante el tribunal competente. Como referencia, su tramitación demora aproximadamente entre 7 y 9 meses.'],
-        ['Si se declara prescrita, ¿qué pasa con los embargos?', 'Cuando el tribunal declara prescrita la deuda, solicitamos el alzamiento de los embargos sobre tus bienes. Desde ese momento, esa deuda ya no puede volver a cobrarse y tus bienes no pueden ser embargados por ella.'],
-        ['¿Tengo que ir al tribunal?', 'No. La prescripción no opera sola: siempre debe ser alegada ante un tribunal, y eso lo hace un abogado mediante la demanda correspondiente. Nosotros te representamos durante todo el proceso, así que no necesitas ir presencialmente en ningún momento.'],
-        ['¿Y si mi deuda no está prescrita?', 'Hay otras soluciones que podemos evaluar. Siempre se puede analizar un Convenio Especial o una negociación con Tesorería. Y si ninguna de esas alternativas funciona, existe la opción de la liquidación de la empresa.']
+        ['¿Cuándo prescribe una deuda de impuestos?', 'Depende de si el impuesto fue declarado. Si presentaste la declaración, la deuda prescribe en 3 años desde que venció el plazo para pagarla. Si no la presentaste, o la declaración era maliciosamente falsa, el plazo se extiende a 6 años.'],
+        ['Firmé un convenio con Tesorería hace años. ¿Mi deuda tributaria igual puede prescribir?', 'Sí, puede prescribir. Pero firmar un convenio cuenta como un reconocimiento de la deuda, y eso interrumpe la prescripción: el plazo vuelve a contarse desde la firma, con reglas distintas a las originales. Por eso revisamos cada período y cada convenio antes de recomendarte esta vía.'],
+        ['¿Cuánto se demora el juicio de prescripción tributaria?', 'La prescripción tributaria se obtiene mediante un procedimiento judicial ante el tribunal competente. Como referencia, su tramitación demora aproximadamente entre 7 y 9 meses.'],
+        ['Si mi deuda con Tesorería se declara prescrita, ¿qué pasa con los embargos?', 'Cuando el tribunal declara prescrita la deuda, solicitamos el alzamiento de los embargos sobre tus bienes. Desde ese momento, esa deuda ya no puede volver a cobrarse y tus bienes no pueden ser embargados por ella.'],
+        ['¿Tengo que ir al tribunal para que prescriba mi deuda de impuestos?', 'No. La prescripción no opera sola: siempre debe ser alegada ante un tribunal, y eso lo hace un abogado mediante la demanda correspondiente. Nosotros te representamos durante todo el proceso, así que no necesitas ir presencialmente en ningún momento.'],
+        ['¿Qué puedo hacer si mi deuda con la TGR todavía no está prescrita?', 'Hay otras soluciones que podemos evaluar. Siempre se puede analizar un Convenio Especial o una negociación con Tesorería. Y si ninguna de esas alternativas funciona, existe la opción de la liquidación de la empresa.']
       ]
     },
     'liquidacion-y-reestructuracion': {
       title: 'Preguntas frecuentes sobre liquidación y reestructuración de empresas.',
       img: 'faq-liquidacion', alt: 'Dueño de una pyme cierra una caja en su oficina casi vacía',
       items: [
-        ['¿Las deudas de la empresa pasan a mí como dueño?', 'No. La empresa es una persona jurídica distinta y separada de ti como persona natural, por lo que sus deudas se quedan en la empresa. La excepción es que hayas firmado como aval o codeudor solidario de alguna de esas deudas: en ese caso, el acreedor puede cobrarte a ti directamente.'],
-        ['¿Puedo seguir trabajando mientras se liquida la empresa?', 'Sí. Una vez que se designa al liquidador, él toma el control de la administración de la empresa. Por eso, antes de presentar la solicitud de liquidación, constituimos una nueva sociedad para que sigas trabajando sin interrupciones. Lo hacemos cuidando que la nueva empresa parta limpia y separada de la anterior, para que no arrastre sus deudas ni ponga en riesgo el procedimiento.'],
-        ['¿Qué pasa con lo que le debo al fisco?', 'La liquidación es una forma legal de extinguir las obligaciones de la empresa, incluidas las deudas con el fisco. Al terminar el procedimiento, los saldos que no alcanzaron a pagarse se extinguen por el solo ministerio de la ley.'],
-        ['¿Cuánto dura el proceso?', 'En Chile, un procedimiento de liquidación dura generalmente entre 7 y 14 meses. La nueva sociedad, en cambio, se puede constituir en pocos días.'],
-        ['¿Qué pasa con mis trabajadores?', 'Los créditos de los trabajadores tienen preferencia legal: se pagan antes que la gran mayoría de las demás deudas de la empresa. Además, si tienes o constituimos una nueva sociedad, podemos evaluar contratar a tus trabajadores en ella, reconociéndoles su antigüedad.'],
-        ['¿Cómo sé si me conviene liquidar o si hay otra salida?', 'La única forma de saberlo con certeza es asesorarte con un abogado especialista. Nosotros analizamos tus activos, deudas y situación general, y te proponemos la mejor alternativa para resolver tus problemas, sea la liquidación u otra salida.']
+        ['Si mi empresa entra en liquidación, ¿sus deudas pasan a mí como dueño?', 'No. La empresa es una persona jurídica distinta y separada de ti como persona natural, por lo que sus deudas se quedan en la empresa. La excepción es que hayas firmado como aval o codeudor solidario de alguna de esas deudas: en ese caso, el acreedor puede cobrarte a ti directamente.'],
+        ['¿Puedo seguir trabajando mientras se liquida mi empresa?', 'Sí. Una vez que se designa al liquidador, él toma el control de la administración de la empresa. Por eso, antes de presentar la solicitud de liquidación, constituimos una nueva sociedad para que sigas trabajando sin interrupciones. Lo hacemos cuidando que la nueva empresa parta limpia y separada de la anterior, para que no arrastre sus deudas ni ponga en riesgo el procedimiento.'],
+        ['En una liquidación de empresa, ¿qué pasa con las deudas de impuestos?', 'La liquidación es una forma legal de extinguir las obligaciones de la empresa, incluidas las deudas con el fisco. Al terminar el procedimiento, los saldos que no alcanzaron a pagarse se extinguen por el solo ministerio de la ley.'],
+        ['¿Cuánto dura el proceso de liquidación bajo la Ley 20.720?', 'En Chile, un procedimiento de liquidación dura generalmente entre 7 y 14 meses. La nueva sociedad, en cambio, se puede constituir en pocos días.'],
+        ['¿Qué pasa con mis trabajadores si liquido la empresa?', 'Los créditos de los trabajadores tienen preferencia legal: se pagan antes que la gran mayoría de las demás deudas de la empresa. Además, si tienes o constituimos una nueva sociedad, podemos evaluar contratar a tus trabajadores en ella, reconociéndoles su antigüedad.'],
+        ['¿Cómo sé si me conviene la liquidación o si hay otra salida para las deudas de mi empresa?', 'La única forma de saberlo con certeza es asesorarte con un abogado especialista. Nosotros analizamos tus activos, deudas y situación general, y te proponemos la mejor alternativa para resolver tus problemas, sea la liquidación u otra salida.']
       ]
     }
   };
@@ -695,6 +703,13 @@
       }, { threshold: 0.6 });
       nums.forEach(function (n) { n.textContent = '0'; cio.observe(n); });
     }
+
+    // WhatsApp: mensaje según el servicio (en un artículo, el del servicio relacionado)
+    $$('a[href^="https://wa.me/"]').forEach(function (a) {
+      var card = a.closest('.cta-card'), rel = card && card.querySelector('.textlink');
+      var key = rel ? rel.getAttribute('href').slice(1) : currentView;
+      a.href = WA_SVC[key] ? waUrl(WA_SVC[key]) : WA_URL;
+    });
 
     // Formulario de Kommo CRM
     if (window.mountKommoForm) window.mountKommoForm($('#kommoForm', app));
