@@ -1036,3 +1036,6 @@ div.cc-row { cursor: default; }
 /* Aviso bajo los plazos estimados de cada servicio */
 .time-note { margin-top: 1.25rem; padding: 1rem 1.25rem; border-left: 4px solid var(--color-pop); background: var(--color-surface); border-radius: 0 12px 12px 0; font-size: .9375rem; color: var(--color-text); }
 .time-note strong { display: block; color: var(--color-primary); }
+
+/* Formulario de Kommo: tiene ancho fijo, así que se centra dentro de la tarjeta */
+.kommo-box { width: 100%; max-width: 510px; margin-inline: auto; }
