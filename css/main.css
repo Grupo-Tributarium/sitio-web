@@ -1039,3 +1039,12 @@ div.cc-row { cursor: default; }
 
 /* Formulario de Kommo: tiene ancho fijo, así que se centra dentro de la tarjeta */
 .kommo-box { width: 100%; max-width: 510px; margin-inline: auto; }
+
+/* Contacto: bloque más angosto y tarjetas compactas */
+.contact-wide { max-width: 68rem; }
+.contact .channels { grid-template-columns: 1fr 1.15fr; gap: 1.25rem; }
+.contact .ch { padding: 1.75rem; gap: .75rem; }
+.contact .ch-wa { justify-content: space-between; gap: 1.5rem; }
+.contact .kommo-box { margin-block: .25rem -10px; }
+@media (max-width: 860px) { .contact .channels { grid-template-columns: 1fr; max-width: 34rem; width: 100%; margin-inline: auto; } }
+@media (max-width: 480px) { .contact .ch { padding: 1.25rem; } }
