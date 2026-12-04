@@ -120,9 +120,6 @@
   }
 
   function contactBlock(title) {
-    var days = ['L', 'M', 'M', 'J', 'V', 'S', 'D'], grid = '';
-    days.forEach(function (d) { grid += '<span class="h">' + d + '</span>'; });
-    for (var n = 0; n < 35; n++) { var day = n - 1; var cls = (day > 0 && day < 31 && n % 7 < 5 && [3, 6, 9, 10, 15, 17, 22, 24, 29].indexOf(day) > -1) ? 'av' : ''; grid += '<span class="' + cls + '">' + (day > 0 && day < 31 ? day : '') + '</span>'; }
     return '<section class="section section--dark contact" id="contacto" aria-labelledby="contactTitle">' +
       '<img class="contact-araucaria" data-parallax="-0.08" src="assets/brand/araucaria.png" alt="">' +
       '<div class="container contact-wide">' +
@@ -134,9 +131,6 @@
             '<div style="display:grid;gap:.75rem">' + waBtn('', 'Escribir por WhatsApp') + '<span class="num">Número: <span data-wa-num></span></span></div></div>' +
           '<div class="ch ch-light"><span class="ch-k"><b>2</b> Pre-evaluación</span><h3>Cuéntanos tu caso en 2 minutos</h3>' +
             '<div class="kommo-box" id="kommoForm"></div></div>' +
-          '<div class="ch ch-light"><span class="ch-k"><b>3</b> Agenda directa</span><h3>Reserva una videollamada</h3>' +
-            '<div class="cal" aria-label="Agenda de videollamadas, próximamente"><div class="cal-head"><span>Diciembre 2026</span><span class="nav-dots"><i></i><i></i></span></div><div class="cal-grid" aria-hidden="true">' + grid + '</div>' +
-            '<div class="cal-over"><div>' + I.cal + '<strong>Próximamente podrás agendar tú</strong></div></div></div></div>' +
         '</div>' +
       '</div></section>';
   }
@@ -222,7 +216,7 @@
     ['¿Atienden deudas de personas o del CAE?', 'No. Nos enfocamos en deudas tributarias de empresas y pymes: IVA, Renta y Contribuciones.']
   ];
   var HOW_STEPS = [
-    { n: 1, img: 'paso1', t: 'Escríbenos', d: 'Contáctanos por WhatsApp, el formulario o la agenda. Cuéntanos qué pasó con el SII o la Tesorería.', k: 'Por', via: [['wa', 'WhatsApp'], ['form', 'Formulario'], ['cal', 'Agenda']],
+    { n: 1, img: 'paso1', t: 'Escríbenos', d: 'Contáctanos por WhatsApp o el formulario. Cuéntanos qué pasó con el SII o la Tesorería.', k: 'Por', via: [['wa', 'WhatsApp'], ['form', 'Formulario']],
       ui: '<div class="ui ui-chat"><div class="bub in">Hola, me bloquearon las facturas en el SII. ¿Me pueden ayudar?</div><div class="typing" aria-hidden="true"><i></i><i></i><i></i></div><div class="bub out">Claro. Te llamamos hoy para revisar tu caso.</div></div>' },
     { n: 2, img: 'paso2', t: 'Conversa con un especialista', d: 'Te llamamos o agendamos una videollamada con un abogado socio para revisar tu deuda TGR y tu carpeta tributaria.', k: 'Vía', via: [['phone', 'Teléfono'], ['video', 'Videollamada']],
       ui: '<div class="ui ui-call glass"><div class="call-top"><span>Reunión de diagnóstico</span><span class="live"><span class="call-timer">00:00</span></span></div><div class="call-tiles"><div class="call-tile"><span class="av">Tú</span><span class="nm">Tu empresa</span></div><div class="call-tile sp"><span class="av"><img src="assets/brand/icon-light.png" alt="" style="width:18px;height:auto"></span><span class="nm">Abogado socio</span></div></div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>' },
