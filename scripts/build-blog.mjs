@@ -61,6 +61,12 @@ function parseBody(md) {
     let m;
     if ((m = t.match(/^#{2,3}\s+(.*)$/))) { flush(); blocks.push(['h2', inline(m[1])]); continue; }
     if ((m = t.match(/^[-*]\s+(.*)$/))) { if (para.length) { blocks.push(['p', inline(para.join(' '))]); para = []; } (list = list || []).push(m[1]); continue; }
+    if ((m = t.match(/^\d+\.\s+(.*)$/)) && !para.length) {
+      if (list) flush();
+      const last = blocks[blocks.length - 1];
+      if (last && last[0] === 'ol') last[1].push(inline(m[1])); else blocks.push(['ol', [inline(m[1])]]);
+      continue;
+    }
     if ((m = t.match(/^>\s?(.*)$/))) { flush(); blocks.push(['blockquote', inline(m[1])]); continue; }
     if (list) { blocks.push(['ul', list.map(inline)]); list = null; }
     para.push(t);

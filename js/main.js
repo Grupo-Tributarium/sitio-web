@@ -468,6 +468,7 @@
     var toc = [], body = p.body.map(function (b, i) {
       if (b[0] === 'h2') { var id = 'sec-' + i; toc.push('<a href="#articulo-' + p.slug + '" data-target="' + id + '">' + b[1] + '</a>'); return '<h2 id="' + id + '">' + b[1] + '</h2>'; }
       if (b[0] === 'ul') return '<ul>' + b[1].map(function (li) { return '<li>' + li + '</li>'; }).join('') + '</ul>';
+      if (b[0] === 'ol') return '<ol>' + b[1].map(function (li) { return '<li>' + li + '</li>'; }).join('') + '</ol>';
       if (b[0] === 'blockquote') return '<blockquote>' + b[1] + '</blockquote>';
       return '<p>' + b[1] + '</p>';
     }).join('');
