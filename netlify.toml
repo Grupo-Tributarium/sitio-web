@@ -5,3 +5,16 @@
 
 [build.environment]
   NODE_VERSION = "20"
+# Dominio antiguo (CPL Asociados): todo redirige de forma permanente al dominio principal.
+# force = true es necesario porque el sitio tiene archivos reales en esas rutas.
+[[redirects]]
+  from = "https://cplabogados.com/*"
+  to = "https://grupotributarium.cl/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.cplabogados.com/*"
+  to = "https://grupotributarium.cl/:splat"
+  status = 301
+  force = true
