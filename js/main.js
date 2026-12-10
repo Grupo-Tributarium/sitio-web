@@ -261,17 +261,17 @@
         '<div class="auth-head"><span class="section-label" data-reveal>Experiencia</span>' +
         '<h2 id="authTitle" data-reveal="split">Defendemos a pymes y empresas frente al SII y Tesorería, con experiencia que se puede medir.</h2></div>' +
         '<div class="auth-stats" data-stagger>' +
-          stat('+$', 1400, ' <small>millones</small>', 'en impuestos y deudas involucrados en casos que hemos defendido') +
+          stat('+$', 2600, ' <small>millones</small>', 'en impuestos y deudas involucrados en casos que hemos defendido') +
           stat('+', 250, '', 'clientes con los que hemos trabajado') +
           stat('', 4, '', 'soluciones tributarias especializadas') +
           stat('', 100, '%', 'atención remota en todo Chile') +
         '</div>' +
         '<ul class="auth-bars" data-reveal>' +
-          bar('Defensa penal tributaria', 841, 841) +
-          bar('Prescripción tributaria', 469, 841) +
-          bar('Liquidación Ley 20.720 (quiebra)', 86, 841) +
-          bar('Devolución de IVA exportador', 63, 841) +
-          bar('Defensa ante liquidación forzosa', 16, 841) +
+          bar('Defensa penal tributaria', 841, 1286) +
+          bar('Prescripción tributaria', 469, 1286) +
+          bar('Liquidación Ley 20.720 (quiebra)', 1286, 1286) +
+          bar('Devolución de IVA exportador', 63, 1286) +
+          bar('Defensa ante liquidación forzosa', 16, 1286) +
         '</ul>' +
         '<div class="auth-foot" data-reveal><a class="button button--pop-auth" href="#contacto">Conversemos tu caso</a></div>' +
       '</div></section>';

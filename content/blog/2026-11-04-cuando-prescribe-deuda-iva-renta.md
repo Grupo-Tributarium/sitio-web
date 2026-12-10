@@ -1,5 +1,5 @@
 ---
-titulo: ¿Cuándo prescribe mi deuda de IVA o Renta?
+titulo: "3 y 6: ¿en cuántos años prescribe tu deuda de IVA o Renta?"
 tema: SII
 fecha: 2026-11-04
 extracto: En 3 años si presentaste la declaración, y en 6 si no la presentaste o fue maliciosamente falsa. El plazo se cuenta desde que venció el pago y puede interrumpirse, por ejemplo, si firmas un convenio.

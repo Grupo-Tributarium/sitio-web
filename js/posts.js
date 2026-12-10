@@ -213,7 +213,7 @@ window.TRIBUTARIUM_POSTS = [
     "alt": "",
     "service": "prescripcion-tributaria",
     "sample": false,
-    "title": "¿Cuándo prescribe mi deuda de IVA o Renta?",
+    "title": "3 y 6: ¿en cuántos años prescribe tu deuda de IVA o Renta?",
     "excerpt": "En 3 años si presentaste la declaración, y en 6 si no la presentaste o fue maliciosamente falsa. El plazo se cuenta desde que venció el pago y puede interrumpirse, por ejemplo, si firmas un convenio.",
     "body": [
       [
