@@ -314,10 +314,10 @@
         '<div class="tile tile-side tile-b" data-dir="-1"><img src="assets/img/socios.jpg" alt="" loading="lazy"></div>' +
         '<div class="tile tile-center"><div class="dark"></div></div>' +
         '<div class="tile tile-side tile-c" data-dir="1"><img src="assets/img/notas.jpg" alt="" loading="lazy"></div>' +
-        '<div class="tile tile-side tile-d" data-dir="1"><span class="k">Estado del caso · ejemplo</span>' +
-          '<div class="row"><span>Convenio TGR</span><span class="pill pill--live">Aprobado</span></div>' +
-          '<div class="row"><span>Facturación SII</span><span class="pill pill--live">Habilitada</span></div>' +
-          '<div class="row"><span>Prescripción 2019</span><span class="pill">En trámite</span></div></div>' +
+        '<div class="tile tile-side tile-d" data-dir="1"><span class="k">Nuestros servicios</span>' +
+          '<div class="row"><span>Convenio Especial con la TGR</span><span aria-hidden="true">→</span></div>' +
+          '<div class="row"><span>Desbloqueo de facturación SII</span><span aria-hidden="true">→</span></div>' +
+          '<div class="row"><span>Prescripción tributaria</span><span aria-hidden="true">→</span></div></div>' +
       '</div>' +
       '<div class="svc-final">' +
         '<div class="svc-mstage" aria-hidden="true"><div class="ms-sticky">' +
