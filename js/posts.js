@@ -208,7 +208,7 @@ window.TRIBUTARIUM_POSTS = [
     "date": "4 nov 2026",
     "min": 5,
     "cover": "white",
-    "big": "3 · 6",
+    "big": "3 a 6 años",
     "img": "",
     "alt": "",
     "service": "prescripcion-tributaria",
