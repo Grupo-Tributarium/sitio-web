@@ -636,7 +636,7 @@ html:not(.motion) .mail-bar { visibility: hidden; }
 .cover--white { background: var(--color-white); color: var(--color-primary); border: 1px solid var(--color-line); }
 .cover--emerald { background: var(--color-secondary); color: var(--color-white); }
 .cover .topic { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; position: relative; z-index: 1; }
-.cover .big { font: 600 clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem)/1 var(--font-heading); letter-spacing: -0.04em; position: relative; z-index: 1; }
+.cover .big { font: 600 clamp(1.125rem, .95rem + .7vw, 1.625rem)/1.12 var(--font-heading); letter-spacing: -0.03em; position: relative; z-index: 1; max-width: 72%; text-wrap: balance; }
 .cover svg.motif { position: absolute; right: -6%; bottom: -10%; width: 62%; height: auto; opacity: .9; transition: transform .8s var(--ease-editorial); }
 .cover--mint svg.motif { color: var(--color-secondary); }
 .cover--deep svg.motif { color: var(--color-accent); }

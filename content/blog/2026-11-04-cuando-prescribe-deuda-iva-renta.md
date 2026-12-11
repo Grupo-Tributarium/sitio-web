@@ -4,7 +4,7 @@ tema: SII
 fecha: 2026-11-04
 extracto: En 3 años si presentaste la declaración, y en 6 si no la presentaste o fue maliciosamente falsa. El plazo se cuenta desde que venció el pago y puede interrumpirse, por ejemplo, si firmas un convenio.
 portada: white
-palabra: 3 a 6 años
+palabra: "Prescripción: 3 años, o 6 si no declaraste"
 servicio: prescripcion-tributaria
 ---
 Muchas empresas cargan durante años con deudas tributarias antiguas sin saber que una parte de ellas podría estar prescrita, es decir, que el Fisco podría haber perdido el derecho a cobrarlas. Saber cuándo prescribe una deuda de impuestos, y sobre todo qué acciones interrumpen ese plazo, puede reducir de manera importante lo que realmente debes pagar. Pero también hay un error muy común que puede hacerte perder ese beneficio.

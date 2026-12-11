@@ -4,7 +4,7 @@ tema: Tesorería TGR
 fecha: 2026-11-11
 extracto: Con un Convenio Especial: a diferencia del convenio web, el pie y las cuotas se fijan según tu capacidad real de pago. Es un beneficio que Tesorería evalúa caso a caso, puede rechazarlo y se tramita de forma presencial.
 portada: mint
-palabra: Pie y cuotas
+palabra: "Convenio Especial: baja el pie y las cuotas"
 ---
 Cuando una deuda tributaria llega a cobranza, la Tesorería General de la República abre un expediente y puede avanzar con embargos e incluso remates. Por eso, cuando un contribuyente recibe un expediente de cobranza, su prioridad es detener el procedimiento. La herramienta más conocida para hacerlo es el convenio de pago. Lo que pocos saben es que existen dos tipos de convenio, y que elegir el incorrecto puede terminar empeorando la situación.
 

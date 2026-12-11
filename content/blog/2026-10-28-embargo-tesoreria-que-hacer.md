@@ -4,7 +4,7 @@ tema: Tesorería TGR
 fecha: 2026-10-28
 extracto: Actúa de inmediato: tienes 10 días hábiles para oponerte, contados desde el requerimiento de pago o, si no fue personal, desde el primer embargo. Busca asesoría antes de que venza el plazo y antes de firmar un convenio.
 portada: emerald
-palabra: Embargo TGR
+palabra: "Embargo: 10 días hábiles para oponerte"
 ---
 Recibir una notificación de embargo de la Tesorería General de la República suele generar angustia, y muchas personas reaccionan dejándola en un cajón mientras deciden qué hacer. Ese es justamente el error más caro. Desde que se notifica el embargo empieza a correr un plazo muy corto para defenderse y, cuando ese plazo vence, las opciones se reducen drásticamente. Si te llegó un acta de embargo, lo más importante es actuar de inmediato.
 

@@ -4,7 +4,7 @@ tema: Sociedades
 fecha: 2026-10-07
 extracto: En la gran mayoría de los casos recomendamos la SpA: admite uno o muchos accionistas, es flexible y facilita crecer. La Limitada funciona bien cuando lo central es la confianza entre socios; la EIRL es la más limitada para crecer.
 portada: white
-palabra: SpA vs EIRL
+palabra: "SpA, EIRL o Ltda.: cuál elegir"
 ---
 Elegir el tipo social es una de las primeras decisiones de quien emprende, y una de las que más pesa a futuro. Una buena elección permite crecer, sumar socios y conseguir financiamiento sin trabas; una mala elección puede obligar más adelante a hacer trámites costosos para corregirla. Para elegir bien hay que entender dos distinciones básicas y conocer las ventajas y limitaciones de cada estructura.
 
