@@ -4,7 +4,7 @@ tema: Quiebras
 fecha: 2026-10-21
 extracto: Se venden los bienes de la empresa para pagar y los saldos impagos se extinguen, salvo excepciones legales. Tu patrimonio personal está separado, pero si firmaste como aval o codeudor solidario, esa deuda sí te la pueden cobrar.
 portada: deep
-palabra: 20.720
+palabra: Ley 20.720
 ---
 Cuando una empresa ya no puede pagar sus deudas, la pregunta que más se repite es qué pasará con el dueño, con los proveedores y con los bancos. La Ley N° 20.720, de Insolvencia y Reemprendimiento, contempla una salida para estos casos: el procedimiento de liquidación voluntaria de la empresa deudora. Su objetivo es que una empresa insolvente pueda cerrar ordenadamente y que sus obligaciones se extingan, de modo que el empresario pueda empezar de nuevo.
 

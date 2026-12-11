@@ -4,7 +4,7 @@ tema: Sociedades
 fecha: 2026-10-14
 extracto: Tienes dos vías: Empresa en un Día, rápida, en línea y casi sin costo, o escritura pública, más formal y mejor vista por bancos, grandes clientes y el SII. La elección depende de tu prioridad.
 portada: mint
-palabra: SpA
+palabra: Nueva SpA
 ---
 Cerrar una empresa no es el final del camino. Muchos empresarios, después de liquidar su sociedad anterior, necesitan volver a operar cuanto antes, y la forma en que constituyan la nueva sociedad influye en cómo la verán los bancos, los clientes y el Servicio de Impuestos Internos. En Chile hay dos vías para crear una sociedad: el sistema de Empresa en un Día y la escritura pública. Las dos son válidas, pero responden a prioridades distintas.
 

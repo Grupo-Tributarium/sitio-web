@@ -4,7 +4,7 @@ tema: SII
 fecha: 2026-11-18
 extracto: Contacta de inmediato a un abogado especializado y pide dos cosas a la vez: folios extraordinarios, para seguir facturando, y el levantamiento de la anotación, que es la solución definitiva. Los folios solos no resuelven el bloqueo.
 portada: deep
-palabra: SII
+palabra: Folios SII
 ---
 Pocas cosas paralizan tanto a una empresa como descubrir que ya no puede facturar. Sin facturas no se puede cobrar a los clientes, se retrasan los pagos y, en pocos días, el negocio queda detenido. Esto suele ocurrir cuando el Servicio de Impuestos Internos registra una anotación en el perfil del contribuyente que restringe la emisión de documentos tributarios. Un bloqueo de facturación tiene solución, pero lo que se haga en las primeras 24 horas marca la diferencia entre unos días de pausa y meses con la empresa funcionando a medias.
 
